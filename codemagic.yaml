@@ -25,6 +25,9 @@ workflows:
         script: |
           set -e
           flutter pub get
+          # 用 assets/icon/icon.png 生成 iOS AppIcon（pubspec 里 ios: true），放在 flutter create 之后
+          dart run flutter_launcher_icons
+          ls -l ios/Runner/Assets.xcassets/AppIcon.appiconset | head -n 6
           flutter build ios --release --no-codesign
       - name: Package IPA
         script: |
